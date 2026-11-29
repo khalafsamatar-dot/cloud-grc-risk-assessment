@@ -1,35 +1,34 @@
-# Cloud GRC Risk Assessment: Bayfront Ledger
+# Cloud GRC Risk Assessment - Bayfront Ledger
 
-A cloud governance, risk and compliance (GRC) assessment of **Bayfront Ledger**, a simulated Toronto-based digital lending fintech running on AWS. The project applies **NIST CSF 2.0** and Canadian requirements (**PIPEDA**, **OSFI B-13**) to identify and prioritize cloud security risks, using the **2019 Capital One AWS breach** as a real-world reference case.
+This is a personal project where I'm doing a cloud risk assessment for a made-up fintech company called Bayfront Ledger. It's a Toronto lending app that runs on AWS.
 
-> Bayfront Ledger is a fictional company created for this portfolio project.
+I'm a Business Technology Management student at TMU and I'm interested in cloud risk and compliance (GRC). I wanted to practice what a GRC analyst actually does, so I built a fake company and assessed it using NIST CSF 2.0, PIPEDA and OSFI B-13.
 
-## Why This Project
+Note: Bayfront Ledger isn't a real company.
 
-In 2019, a misconfigured web application firewall on AWS let an attacker steal credentials and download data on about 106 million people, including about 6 million Canadians, from Capital One's cloud storage. US regulators fined the bank for failing to perform effective risk assessment before moving to the cloud. This project performs that assessment for a cloud-based fintech.
+## Why I picked this
 
-## Deliverables
+I based a lot of this project on the 2019 Capital One breach. A misconfigured firewall on AWS let a hacker grab access keys and download data on around 106 million people, including about 6 million Canadians. What stood out to me was that the regulator fined Capital One for not doing a proper risk assessment before moving to the cloud. So that's what I'm doing here for Bayfront.
 
-| # | Document | NIST CSF 2.0 | Status |
-|---|---|---|---|
-| 1 | [Company Profile](docs/01-company-profile.md) | Govern | ✅ Complete |
-| 2 | [Asset Inventory](docs/02-asset-inventory.md) | Identify (ID.AM) | ✅ Complete |
-| 3 | [Risk Register](docs/03-risk-register.md) | Identify (ID.RA) | ✅ v1 complete |
-| 4 | Controls and residual risk | Protect / Detect | 🔄 In progress |
-| 5 | Security policies and remediation roadmap | Govern / Respond / Recover | ⏳ Planned |
-| 6 | Python risk scoring tool | Identify | ⏳ Planned |
-| 7 | AWS cloud compliance scanner (Python, CIS Benchmark checks) | Protect / Detect | ⏳ Planned |
+## What's in here so far
 
-## Key Findings So Far
+1. [Company profile](docs/01-company-profile.md) - who Bayfront is, what data it has and how it uses AWS
+2. [Asset inventory](docs/02-asset-inventory.md) - the systems and data that need protecting
+3. [Risk register](docs/03-risk-register.md) - the main risks, scored by likelihood x impact
 
-- **Detection is the biggest gap.** Without monitoring on S3 and database access, a breach could go unnoticed for months, as at Capital One.
-- **Access is too broad.** Over-permissioned IAM roles and unrestricted employee access drive three of the five top risks, so least privilege is the priority control.
-- **Accountability doesn't transfer.** Under PIPEDA, Bayfront stays responsible for customer data shared with third parties such as credit bureaus.
+## What I'm working on next
 
-## Frameworks and Tools
+- Adding controls to each risk and re-scoring them (residual risk)
+- Writing a few basic security policies
+- A Python script that calculates and ranks the risk scores
+- A Python tool that scans an AWS account for common misconfigurations
 
-NIST CSF 2.0 · PIPEDA · OSFI Guideline B-13 · CIS AWS Foundations Benchmark · AWS (EC2, S3, RDS, IAM) · Python
+## What I found so far
 
-## Author
+- The biggest problem is that Bayfront has no monitoring. If someone broke in, nobody would notice, which is what happened to Capital One.
+- People and systems have way more access than they need. This shows up in 3 of the 5 risks.
+- Even if a partner like a credit bureau gets hacked, Bayfront is still responsible under PIPEDA.
 
-**Khalaf Samatar**, Business Technology Management student, Toronto Metropolitan University
+## Built by
+
+Khalaf Samatar - BTM student at Toronto Metropolitan University
