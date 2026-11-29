@@ -1,30 +1,28 @@
-# Bayfront Ledger: Company Profile
+# Company Profile - Bayfront Ledger
 
-> **Simulated organization.** Bayfront Ledger is a fictional company created for this portfolio project.
+Bayfront Ledger is a made-up company I created for this project.
 
-## Overview
+## Basics
 
-| | |
-|---|---|
-| **Business** | Digital lending app offering personal loans through a mobile app |
-| **Headquarters** | Toronto, Ontario |
-| **Employees** | ~150 |
-| **Customers** | ~250,000 |
-| **Cloud provider** | Amazon Web Services (AWS) |
+- What it does: personal loans through a mobile app
+- Location: Toronto, Ontario
+- Employees: about 150
+- Customers: about 250,000
+- Cloud: AWS
 
-## Regulatory and Contractual Context
+## Rules it has to follow
 
-- **PIPEDA**: Canada's federal private-sector privacy law, governing how Bayfront collects, uses and protects customers' personal information.
-- **OSFI Guideline B-13 (Technology and Cyber Risk Management)**: Bayfront is not a bank, but its Canadian partner bank requires it to meet B-13-aligned standards as a condition of the partnership.
+- **PIPEDA** - Canada's privacy law for businesses. It covers how Bayfront collects and protects customer info.
+- **OSFI B-13** - this is a guideline for banks on tech and cyber risk. Bayfront isn't a bank, but it partners with a big Canadian bank, and the bank requires Bayfront to meet the same standards.
 
-## Cloud Architecture (High Level)
+## How it uses AWS
 
-| AWS service | Purpose | Data held |
+| AWS service | What it's used for | Data |
 |---|---|---|
-| **EC2** | Servers running the app's backend | Processes customer data |
-| **RDS** | Database of customer records | Name, address, date of birth, phone, SIN, credit score, annual income, bank account number |
-| **S3** | Storage for uploaded files | Driver's licence photos, pay stubs, bank statements |
+| EC2 | Servers that run the app | Handles customer data as it comes in |
+| RDS | Customer database | Name, address, date of birth, phone, SIN, credit score, income, bank account number |
+| S3 | File storage | Driver's licence photos, pay stubs, bank statements |
 
-## Why This Scenario
+## Why I set it up this way
 
-In 2019, Capital One suffered an AWS-based breach affecting about 106 million people, including about 6 million Canadians. US regulators cited the bank's failure to perform effective risk assessment before moving to the cloud. This project performs that assessment for Bayfront Ledger.
+I wanted it to be close to the Capital One breach. They also used AWS and stored customer application data in S3, and the regulator said they didn't assess their cloud risks properly. Bayfront holds the same kind of data, so the lessons carry over.
