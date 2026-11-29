@@ -1,34 +1,39 @@
-# Bayfront Ledger: Risk Register (v1)
+# Risk Register (v1)
 
-> **NIST CSF 2.0 function:** Identify (ID.RA, Risk Assessment)
-> **Status:** Version 1, with inherent risk scores. Controls and residual risk will be added in v2.
+These are the main risks I found for Bayfront. This version only has the scores before any controls (inherent risk). I'm adding controls and new scores in the next version.
 
-## Scoring Method
+## How I scored them
 
-**Risk score = Likelihood × Impact** (maximum 25). Scores are **inherent**, meaning they are rated before any controls are applied.
+Score = Likelihood x Impact (out of 25)
 
-| Score | Likelihood | Impact |
-|---|---|---|
-| 1 | Rare | Minor |
-| 2 | Unlikely | Small |
-| 3 | Possible | Moderate |
-| 4 | Likely | Major |
-| 5 | Almost certain | Severe (regulatory penalties, mass customer harm) |
+- Likelihood: 1 rare, 2 unlikely, 3 possible, 4 likely, 5 almost certain
+- Impact: 1 minor, 2 small, 3 moderate, 4 major, 5 severe
+- 15-25 = High, 8-14 = Medium, 1-7 = Low
 
-**Rating bands:** 15–25 = **High** · 8–14 = **Medium** · 1–7 = **Low**
+## Risks
 
-## Register (sorted by score)
+| ID | Risk | L | I | Score | Rating |
+|---|---|---|---|---|---|
+| R5 | No monitoring or alerts on S3 or the database, so a breach goes unnoticed for a long time | 5 | 5 | 25 | High |
+| R1 | A misconfigured EC2 server lets a hacker steal IAM keys and download customer files from S3 | 4 | 5 | 20 | High |
+| R2 | An employee clicks a phishing email and the hacker gets into their laptop | 5 | 4 | 20 | High |
+| R4 | An employee misuses their access to look up or sell customer SINs and bank info | 3 | 4 | 12 | Medium |
+| R3 | The credit bureau gets hacked and our customers' info leaks | 2 | 4 | 8 | Medium |
 
-| ID | Risk scenario | Assets affected | L | I | Score | Rating | Rationale |
-|---|---|---|---|---|---|---|---|
-| R5 | No monitoring or alerting on S3 or database access, so a breach goes undetected for an extended period | S3, RDS, IAM | 5 | 5 | 25 | **High** | With no alerting, any breach is almost certain to go unnoticed, and every day undetected increases the data lost. Capital One learned of its breach from an external tip. |
-| R1 | Misconfigured EC2 server exploited (e.g. SSRF) to steal IAM credentials and download customer files from S3 | EC2, IAM, S3 | 4 | 5 | 20 | **High** | Cloud misconfiguration is a common breach cause, and the IAM role is over-permissioned. S3 holds government ID, pay stubs and bank statements for 250,000 customers. This mirrors the 2019 Capital One breach. |
-| R2 | Employee falls for a phishing email, giving an attacker access to their laptop and customer data | Employee laptops, RDS | 5 | 4 | 20 | **High** | 150 employees receive phishing attempts daily. Access is limited to one employee's account and is slower than bulk theft, but employees can currently reach all customer records. |
-| R4 | Insider misuse: an employee looks up or sells customers' SINs and bank details | RDS, employee laptops | 3 | 4 | 12 | **Medium** | Most employees are trustworthy, but insider incidents occur. Impact is high because support staff can view any customer's record, with no least-privilege restriction. |
-| R3 | Credit bureau suffers a breach exposing Bayfront customer data sent to it | Credit bureau (third party) | 2 | 4 | 8 | **Medium** | Credit bureaus invest heavily in security but have been breached before (e.g. Equifax, 2017). Under PIPEDA, Bayfront remains accountable for data transferred to third parties, so customers and regulators will hold Bayfront responsible. |
+## Why I rated them this way
 
-## Key Findings
+**R5 - No monitoring (25):** With no alerts set up, any breach is pretty much guaranteed to go unnoticed, and the longer it goes the more data gets taken. Capital One only found out because someone outside the company tipped them off.
 
-1. **Detection is the biggest gap.** Bayfront cannot see attacks in progress, and this amplifies every other risk on the register.
-2. **Access is too broad.** Over-permissioned IAM roles (R1) and unrestricted employee access (R2, R4) drive three of the five risks. Least privilege is the most important control to apply.
-3. **Accountability does not transfer.** Third-party breaches (R3) still create PIPEDA obligations for Bayfront, so vendor risk management is required.
+**R1 - Cloud misconfiguration (20):** This is basically the Capital One attack. Cloud misconfigurations happen a lot, and Bayfront's IAM role has more access than it needs. S3 has ID photos, pay stubs and bank statements for 250,000 people.
+
+**R2 - Phishing (20):** With 150 employees getting emails every day, someone is going to click eventually. I gave it a 4 for impact instead of 5 because the hacker only gets one person's access and it's slower than grabbing everything at once, but that person can still see all customer records.
+
+**R4 - Insider misuse (12):** Most employees are honest, but it only takes one. The impact is high because right now support staff can see any customer's record.
+
+**R3 - Credit bureau breach (8):** Credit bureaus have strong security but it has happened before (Equifax in 2017). Even though it wouldn't be our breach, under PIPEDA we're still responsible for data we share, and customers would blame us.
+
+## What stood out
+
+1. Not being able to see attacks is the biggest issue, and it makes every other risk worse.
+2. Too much access is behind 3 of the 5 risks. Limiting access to only what people need (least privilege) is the first thing I'd fix.
+3. Sharing data with a partner doesn't make it their problem. Bayfront is still on the hook.
