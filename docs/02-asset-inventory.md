@@ -1,22 +1,21 @@
-# Bayfront Ledger: Asset Inventory
+# Asset Inventory
 
-> **NIST CSF 2.0 function:** Identify (ID.AM, Asset Management)
-> **Scope:** Systems, services and third parties that store, process or control access to customer data.
+This is the list of what Bayfront needs to protect. You can't protect something if you don't know you have it, so this comes first (NIST "Identify").
 
-| # | Asset | Type | Data held / processed | Sensitivity | Owner |
-|---|---|---|---|---|---|
-| 1 | **RDS database** | AWS service | Customer records: name, address, date of birth, phone, SIN, credit score, annual income, bank account number | High | IT |
-| 2 | **S3 storage** | AWS service | Uploaded documents: driver's licence / government ID photos, pay stubs, bank statements | High | IT |
-| 3 | **EC2 servers** | AWS service | Process all customer application data and document uploads | High | IT |
-| 4 | **Mobile app** | Application | Customer personal information, uploaded documents, login credentials | High | Software Development |
-| 5 | **Employee laptops** | Endpoint | Access to internal systems and customer data | High | IT (employees as users) |
-| 6 | **Credit bureau** | Third party | Sends name, date of birth, address and SIN; receives credit scores and history | High | Risk & Compliance (vendor risk management) |
-| 7 | **Partner bank** | Third party | Loan funding; customer and loan data | High | Risk & Compliance (vendor risk management) |
-| 8 | **IAM roles and accounts** | Access control | Control access to all systems and data above | High | IT (privileged access management) |
+| # | Asset | What data it has or touches | Sensitivity | Owner |
+|---|---|---|---|---|
+| 1 | RDS database | Customer records - name, address, DOB, SIN, credit score, income, bank account | High | IT |
+| 2 | S3 storage | Uploaded files - licence/ID photos, pay stubs, bank statements | High | IT |
+| 3 | EC2 servers | All customer data passes through here | High | IT |
+| 4 | Mobile app | Customer info, uploaded documents, logins | High | Software Development |
+| 5 | Employee laptops | Can access customer systems and data | High | IT (employees use them) |
+| 6 | Credit bureau | We send name, DOB, address, SIN and get back credit scores | High | Risk & Compliance |
+| 7 | Partner bank | Funds the loans, gets customer and loan data | High | Risk & Compliance |
+| 8 | IAM roles | Control who can access everything above | High | IT |
 
-## Key Observations
+## Notes
 
-- **Every asset is rated High.** Bayfront handles SINs, government ID and banking information, so any compromise creates a real risk of significant harm under PIPEDA. The risk register prioritizes among them by likelihood and impact.
-- **IAM roles are the keys to everything.** Over-privileged IAM was a root cause of the 2019 Capital One breach, so privileged access must be limited to a few people and reviewed regularly.
-- **Employee access is broader than needed.** Not every employee needs to see every customer's SIN. This is flagged for the risk register under least privilege.
-- **Third parties extend the attack surface.** Customer data leaves Bayfront's environment when shared with the credit bureau and partner bank, so vendor risk management is required.
+- Everything ended up High. That makes sense for a lender holding SINs and bank info, but it means I need the risk register to figure out what to deal with first.
+- IAM roles are basically the keys to everything. Too many permissions on an IAM role was a big part of the Capital One breach, so only a few people should have these.
+- Employees can see more than they need to. A support agent shouldn't be able to pull up every customer's SIN. I flagged this for the risk register.
+- When we send data to the credit bureau or the bank, it leaves our hands, so we need to manage those vendors too.
