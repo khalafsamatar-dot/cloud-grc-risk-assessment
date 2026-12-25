@@ -27,7 +27,7 @@ gantt
 
 | Phase | Risk | What gets done | Owner | Effort | Done when |
 |---|---|---|---|---|---|
-| Days 0-30 | R5 | Turn on CloudTrail in all regions with S3 data events, turn on GuardDuty, send alerts to on-call | IT / Cloud Security | Low | A test download of 100+ files triggers an alert within 15 minutes |
+| Days 0-30 | R5 | Turn on CloudTrail in all regions with S3 data events, turn on database audit logging for RDS, turn on GuardDuty, send alerts to on-call | IT / Cloud Security | Low | A test download of 100+ files triggers an alert within 15 minutes |
 | Days 0-30 | R1 | Cut every IAM role down to only what it needs, enforce IMDSv2 on all EC2 servers | IT / Cloud Security | Medium | The web server role cannot read the customer files bucket |
 | Days 0-30 | R1 | Turn on S3 Block Public Access, encrypt buckets with KMS keys limited to approved roles | IT / Cloud Security | Low | No bucket is public; only approved roles can decrypt |
 | Days 31-60 | R2 | Roll out phishing-resistant MFA to all 150 staff | IT | Medium | 100% of accounts have MFA |
@@ -39,7 +39,7 @@ gantt
 
 ## Why this order
 
-- **R5 first.** Without monitoring, Bayfront can't see if any of the other risks are happening. It's also the cheapest fix: CloudTrail and GuardDuty are AWS features you turn on.
+- **R5 first.** Without monitoring, Bayfront can't see if any of the other risks are happening. It's also the cheapest fix: CloudTrail, GuardDuty and database audit logging are mostly settings you turn on.
 - **R1 at the same time.** It's the exact attack that hit Capital One, and the fixes are configuration changes, not new tools.
 - **R2 and R4 next.** These need people to change how they work (MFA, training, new access levels), so they take longer.
 - **R3 last.** It's the lowest score, and contract changes depend on the vendor's timeline.
