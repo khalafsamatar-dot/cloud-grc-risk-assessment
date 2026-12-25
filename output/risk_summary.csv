@@ -1,0 +1,11 @@
+risk_id,risk,asset,nist_function,owner,target_phase,stage,likelihood,impact,score,rating
+R5,No monitoring or alerts on S3 or the database so a breach goes unnoticed,S3 / RDS / IAM,Detect,IT / Cloud Security,Days 0-30,Inherent,5,5,25,High
+R5,No monitoring or alerts on S3 or the database so a breach goes unnoticed,S3 / RDS / IAM,Detect,IT / Cloud Security,Days 0-30,Residual,2,4,8,Medium
+R1,Misconfigured EC2 server lets an attacker steal IAM keys and download customer files from S3,EC2 / IAM / S3,Protect,IT / Cloud Security,Days 0-30,Inherent,4,5,20,High
+R1,Misconfigured EC2 server lets an attacker steal IAM keys and download customer files from S3,EC2 / IAM / S3,Protect,IT / Cloud Security,Days 0-30,Residual,2,4,8,Medium
+R2,Employee clicks a phishing email and the attacker gets into their laptop,Employee laptops,Protect,IT + HR,Days 31-60,Inherent,5,4,20,High
+R2,Employee clicks a phishing email and the attacker gets into their laptop,Employee laptops,Protect,IT + HR,Days 31-60,Residual,3,3,9,Medium
+R4,Employee misuses access to look up or sell customer SINs and bank details,RDS database,Protect,IT + Risk & Compliance,Days 31-60,Inherent,3,4,12,Medium
+R4,Employee misuses access to look up or sell customer SINs and bank details,RDS database,Protect,IT + Risk & Compliance,Days 31-60,Residual,2,3,6,Low
+R3,Credit bureau is breached and Bayfront customer data sent to it leaks,Credit bureau (vendor),Govern,Risk & Compliance,Days 61-90,Inherent,2,4,8,Medium
+R3,Credit bureau is breached and Bayfront customer data sent to it leaks,Credit bureau (vendor),Govern,Risk & Compliance,Days 61-90,Residual,2,3,6,Low
