@@ -49,6 +49,7 @@ Bayfront Ledger stores government ID, pay stubs, SINs and bank details for 250,0
 | FR-6 | Allow the on-call to disable a user or revoke a role's keys in one step | BR-3 |
 | FR-7 | Store logs in a separate account that attackers can't delete | BR-4, BR-6 |
 | FR-8 | Produce a monthly report of alerts by type and severity | BR-5 |
+| FR-9 | Log who reads or changes customer records in the RDS database | BR-1, BR-6 |
 
 ## 6. User stories
 
@@ -69,7 +70,7 @@ flowchart TD
     B -- No --> C[Close alert and tune the rule]
     B -- Yes --> D[Rate severity: Low / Medium / High]
     D --> E[Contain: revoke keys, disable accounts, isolate servers]
-    E --> F[Investigate with CloudTrail logs]
+    E --> F[Investigate with CloudTrail and database audit logs]
     F --> G{Personal info involved and real risk of significant harm?}
     G -- Yes --> H[Report to Privacy Commissioner, notify customers and partner bank]
     G -- No --> I[Record the incident internally]
@@ -89,5 +90,7 @@ flowchart TD
 ## 9. Assumptions and constraints
 
 - Bayfront stays on AWS, so AWS-native tools (CloudTrail, GuardDuty) are preferred over buying a separate product.
+- CloudTrail covers AWS account activity and S3 files, but not queries inside the database. RDS needs its own audit logging turned on (FR-9).
+- GuardDuty's detections are built in, so the 100 files per hour alert (FR-3) needs a separate CloudWatch alarm on the CloudTrail logs.
 - IT has 2-3 people available for setup, so the solution has to be mostly configuration, not custom code.
 - Alert thresholds (like 100 files per hour) are starting points and will be tuned after the first month to cut false alarms.
