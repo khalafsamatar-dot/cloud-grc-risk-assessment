@@ -34,17 +34,21 @@ flowchart LR
     E -->|API| PB[Partner bank]
     L[Employee laptops - MFA] -->|VPN| E
     S3 --> CT[CloudTrail logs]
-    R --> CT
+    R --> DB[Database audit logs]
     E --> CT
     CT --> GD[GuardDuty]
     GD -->|alert| ON[On-call security]
+    CT --> CW[CloudWatch alarms]
+    DB --> CW
+    CW -->|alert| ON
     CT --> LA[(Separate log archive account)]
+    DB --> LA
 
     classDef fix fill:#e2f5e4,stroke:#27ae60,color:#000;
-    class CT,GD,ON,LA fix;
+    class CT,DB,CW,GD,ON,LA fix;
 ```
 
-*Green boxes are the new monitoring pieces from R5. The labels on other boxes show the R1, R2 and R4 fixes.*
+*Green boxes are the new monitoring pieces from R5. The labels on other boxes show the R1, R2 and R4 fixes. CloudTrail covers S3 and AWS account activity, and the database audit logs cover who looked at customer records in RDS.*
 
 ## Data flow
 
@@ -56,7 +60,7 @@ flowchart LR
 | 4 | Name, DOB, address, SIN | EC2 | Credit bureau | HTTPS | Sends SIN even when not required | R3 |
 | 5 | Credit score and history | Credit bureau | EC2 -> RDS | HTTPS | - | - |
 | 6 | Loan and customer data | EC2 | Partner bank | HTTPS | - | - |
-| 7 | Customer records | RDS | Employee laptops | VPN | No MFA, no masking | R2, R4 |
+| 7 | Customer records | RDS | Employee laptops | VPN | No MFA, no masking, no database audit logs | R2, R4, R5 |
 
 ## Trust boundaries
 
